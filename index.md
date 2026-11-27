@@ -62,6 +62,12 @@ I am particularly interested in the **beauty and consumer products industry** an
 
 ## Projects
 
+### OM 620: Tools and Technologies for Business Analytics
+
+Completed coursework involving Python, data cleaning, and supply chain analytics. I worked with a dataset of 760,460 transactions to analyze product demand and calculate safety stock at different service levels. This project also included comparing traditional and non-parametric approaches to safety stock calculations.
+
+[View OM 620 Project](om-620-project/)
+
 ### Supply Chain Analytics
 
 Through my graduate coursework, I am developing skills in using data to understand supply chain operations and support business decision-making.
