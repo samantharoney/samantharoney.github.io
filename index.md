@@ -68,6 +68,12 @@ Completed coursework involving Python, data cleaning, and supply chain analytics
 
 [View OM 620 Project](om-620-project/)
 
+### OM 621: Advanced Visual Analytics
+
+Completed a project focused on transportation cost estimation and forecasting using a hypothetical business scenario applied to e.l.f. Beauty. Used Python to analyze shipment data, invoice delays, and transportation spending patterns, then developed an interactive Power BI dashboard to explore the findings and a 12-month transportation cost forecast.
+
+[View OM 621 Project](om-621/)
+
 ### Supply Chain Analytics
 
 Through my graduate coursework, I am developing skills in using data to understand supply chain operations and support business decision-making.
