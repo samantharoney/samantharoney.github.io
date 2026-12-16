@@ -1,6 +1,6 @@
 # Samantha Roney
 
-*Master's Candidate in Supply Chain Analytics | Business Analytics, Operations & Strategy*
+*Master's Candidate in Supply Chain Analytics* | *Business Analytics, Operations & Strategy*
 
 ## About Me
 
@@ -41,7 +41,7 @@ I am particularly interested in the **beauty and consumer products industry** an
 
 ### Social Media Ambassador — College Fashionista
 
-*February 2023 – December 2025 | Remote*
+*February 2023 – December 2025*
 
 - Created engaging video content focused on honest product reviews and personal makeup and skincare routines.
 - Developed experience in **content creation, video production, and video editing**.
