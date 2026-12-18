@@ -30,8 +30,7 @@ I also developed a three-minute story and storyboard to communicate the business
 
 **Storyboard:**
 
-![OM 621 Assignment 1 Storyboard](https://github.com/samantharoney/om-621-assignments/blob/main/assignment-1/storyboard.png)
-
+![OM 621 Assignment 1 Storyboard](https://raw.githubusercontent.com/samantharoney/om-621-assignments/main/assignment-1/storyboard.png)
 
 ### Step 2: Explore and Analyze Transportation Data Using Python
 
