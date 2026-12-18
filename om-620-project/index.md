@@ -1,6 +1,8 @@
 # OM 620: Tools and Technologies for Business Analytics
 
-This project was completed as part of my OM 620 coursework at California State University San Marcos. The project focused on using Python and data analytics to explore inventory management and safety stock calculations. Across two assignments, I worked with a transaction dataset containing 760,460 transactions to clean and prepare the data, analyze product demand, and determine appropriate safety stock levels for different products.
+This project was completed as part of my OM 620 coursework at California State University San Marcos. The main focus was **Safety Stock Calculation** using Python and data analytics to explore inventory management and demand variability.
+
+The project used a transaction dataset containing 760,460 transactions. The goal was to clean and prepare the data, identify relevant products, analyze demand patterns, and calculate appropriate safety stock levels for different products. The analysis also compared two methods of calculating safety stock to better understand how different approaches can affect inventory requirements.
 
 ## Business Problem
 
@@ -8,48 +10,72 @@ Companies need to maintain enough inventory to meet customer demand while avoidi
 
 Safety stock is additional inventory kept to help protect against unexpected changes in demand during replenishment lead times. The goal of this project was to use transaction data to calculate how much safety stock different products should have and examine how inventory requirements change depending on the desired service level.
 
-## Assignment 1: Data Cleaning
+## Project Analysis Steps
 
-The first assignment focused on inspecting and cleaning the original transaction dataset before using it for further analysis. I used Python and pandas to identify data quality issues and make adjustments to prepare the data.
+### Step 1: Understand the Dataset
 
-Some of the main tasks included:
+The first step was to examine the original transaction dataset and understand the information available for the analysis. I used Python and pandas to review the dataset's structure, column names, data types, and summary statistics.
 
-- Inspecting the dataset's structure, column names, and summary statistics.
-- Correcting inconsistent column names.
-- Identifying unusually large lead times and correcting values that appeared to contain extra zeros.
-- Identifying negative unit prices and converting them to positive values.
-- Reviewing negative order quantities and missing values.
-- Creating a country code column based on manufacturing site information.
-- Filtering the data to focus on finished goods (FG) with a make-to-stock (MTS) inventory strategy.
+This helped identify the variables that would be important for the safety stock calculations, particularly SKU numbers, inventory types, stocking types, lead times, and order quantities.
 
-This assignment helped me understand how important data quality is when using transaction data to make business and inventory decisions.
+### Step 2: Clean and Prepare the Data
 
-## Assignment 2: Safety Stock Calculation
+Before performing the analysis, I reviewed the dataset for data quality issues that could affect the results. These included inconsistent column names, missing values, unusually large lead-time values, and negative unit prices and order quantities.
 
-The second assignment built on the data cleaning completed in Assignment 1 and incorporated feedback to improve the dataset. I corrected negative order quantities and handled missing values by filling them with "Unknown" rather than removing the affected rows.
+The cleaning process involved standardizing column names, investigating unusual numerical values, correcting lead-time values that appeared to contain extra zeros, and reviewing how missing information should be handled.
 
-After preparing the data, I focused on calculating safety stock for individual products, identified by their stock keeping unit (SKU). The analysis included 360 unique SKUs.
+### Step 3: Identify Relevant Products and Explore Key Dimensions
 
-I used pandas to group and summarize transaction information for each SKU, including order quantity and lead time. I then used SciPy to calculate safety stock at three different service levels:
+After cleaning the data, I filtered the dataset to include finished goods (FG) that follow a make-to-stock (MTS) inventory strategy. This narrowed the analysis to the products relevant to the safety stock calculations.
+
+I also explored additional information, including the number of unique SKUs, manufacturing sites, and divisions. Country codes were extracted from manufacturing site information, and I reviewed the highest and lowest order quantities. I also calculated total sales value using order quantity and unit price.
+
+These steps helped provide a better understanding of the products and transactions included in the analysis.
+
+### Step 4: Prepare the Data for Safety Stock Calculations
+
+Before moving into the calculations, I revisited the original transaction dataset and made adjustments based on feedback from the initial analysis.
+
+One important change was converting negative order quantities to positive values and filling missing values with "Unknown" rather than removing the affected transactions. I also repeated the necessary cleaning steps to make sure the data was prepared consistently for the safety stock calculations.
+
+### Step 5: Summarize Demand and Lead Time by SKU
+
+Once the data was prepared, I grouped the transactions by SKU to better understand demand patterns for each product. The analysis included 360 unique SKUs.
+
+Using pandas, I calculated several descriptive statistics for order quantities, including the minimum, maximum, mean, median, variance, and standard deviation. Average lead time was also calculated for each SKU.
+
+These statistics provided the information needed to estimate safety stock requirements and understand differences in demand between products.
+
+### Step 6: Calculate Safety Stock at Different Service Levels
+
+Using the demand and lead-time statistics, I calculated safety stock for each SKU at three different service levels:
 
 - **75% service level:** A lower inventory buffer with a lower target for meeting demand from available stock.
 - **90% service level:** A higher inventory buffer to provide additional protection against unexpected demand.
 - **95% service level:** The highest inventory buffer of the three levels, providing the greatest target for meeting demand.
 
-The calculations used the standard deviation of order quantities, average lead time, and z-scores associated with each service level.
+The calculations used the standard safety stock formula, along with the standard deviation of order quantities, average lead time, and z-scores associated with each service level. Comparing these levels helped demonstrate how higher service expectations can increase inventory requirements.
 
-## Key Findings
+### Step 7: Evaluate Safety Stock Requirements Across SKUs
 
-The analysis showed that safety stock requirements vary significantly between products. Products with more variable demand and longer lead times generally require higher levels of safety stock.
+After calculating safety stock, I examined the results to better understand how inventory requirements varied across products. I focused on the 95% service level and identified the SKUs with the highest and lowest safety stock requirements.
 
 Some of the main findings included:
 
-- At the 95% service level, safety stock ranged from approximately 35 to 347 units across the analyzed SKUs.
+- Safety stock ranged from approximately 35 to 347 units across the analyzed SKUs.
 - The average safety stock was approximately 102 units, while the median was approximately 49 units.
-- Increasing the service level from 75% to 95% more than doubled safety stock for some products.
-- Products with higher demand variability and longer lead times required more inventory protection.
+- Safety stock requirements varied significantly between products.
+- Higher levels of demand variability and longer replenishment lead times can result in greater inventory requirements.
 
-I also completed a non-parametric analysis to compare safety stock calculations without relying on the assumption of a normal demand distribution. Comparing the two approaches helped demonstrate how different calculation methods can affect inventory recommendations.
+Reviewing these results helped demonstrate why safety stock should be evaluated at the individual SKU level rather than using the same inventory buffer for every product.
+
+### Step 8: Compare Normal and Non-Parametric Safety Stock Methods
+
+The final step explored a non-parametric approach to safety stock calculation. The standard method assumes demand follows a normal distribution, while the non-parametric approach uses empirical quantiles from the actual order quantity data.
+
+I compared the results from both methods at the 95% service level to examine differences in their averages, medians, and overall distributions.
+
+This comparison provided another perspective on estimating inventory needs and helped demonstrate how the choice of calculation method can affect safety stock requirements across products.
 
 ## Tools and Skills Applied
 
@@ -59,7 +85,7 @@ Throughout this project, I gained experience applying several technical and anal
 - **Pandas and NumPy:** Data manipulation, filtering, grouping, and calculations.
 - **SciPy:** Statistical calculations, z-scores, and non-parametric analysis.
 - **Jupyter Notebooks:** Organizing and documenting analytical work.
-- **Data Cleaning:** Identifying outliers, correcting errors, and handling missing values.
+- **Data Cleaning:** Identifying unusual values, correcting errors, and handling missing information.
 - **Supply Chain Analytics:** Exploring inventory management, demand variability, service levels, and safety stock.
 - **Git and GitHub:** Managing and organizing project files and code.
 
